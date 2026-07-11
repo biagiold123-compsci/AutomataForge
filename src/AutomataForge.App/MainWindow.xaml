@@ -1,0 +1,69 @@
+<Window x:Class="AutomataForge.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Automata Forge" Height="760" Width="1150"
+        Background="#1B1D23"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="4,0"/>
+            <Setter Property="Background" Value="#2A2D37"/>
+            <Setter Property="Foreground" Value="#EDEDED"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#EDEDED"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Padding="12,10" Background="#22242C">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Rule:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox Width="210" ItemsSource="{Binding AvailableRules}"
+                          SelectedItem="{Binding SelectedRule}" DisplayMemberPath="Name"
+                          ToolTip="{Binding SelectedRule.Description}"/>
+
+                <Button Content="Play / Pause" Command="{Binding PlayPauseCommand}"/>
+                <Button Content="Step" Command="{Binding StepCommand}"/>
+                <Button Content="Reset" Command="{Binding ResetCommand}"/>
+                <Button Content="Clear" Command="{Binding ClearCommand}"/>
+                <Button Content="Undo" Command="{Binding UndoCommand}"/>
+                <Button Content="Redo" Command="{Binding RedoCommand}"/>
+                <Button Content="Save..." Command="{Binding SaveCommand}"/>
+                <Button Content="Load..." Command="{Binding LoadCommand}"/>
+
+                <TextBlock Text="Speed:" VerticalAlignment="Center" Margin="16,0,6,0"/>
+                <Slider Width="150" Minimum="0.5" Maximum="60" Value="{Binding StepsPerSecond}"
+                        VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding StepsPerSecond, StringFormat={}{0:0.#} gen/s}"
+                           VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#9AA0AE"/>
+            </StackPanel>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Padding="12,8" Background="#22242C">
+            <TextBlock Foreground="#B7B7B7">
+                <Run Text="Generation: "/><Run Text="{Binding Generation, Mode=OneWay}"/>
+                <Run Text="   Live cells: "/><Run Text="{Binding LiveCellCount, Mode=OneWay}"/>
+                <Run Text="   Entropy: "/><Run Text="{Binding Entropy, Mode=OneWay, StringFormat={}{0:0.000}}"/>
+                <Run Text="   "/><Run Text="{Binding StatusMessage, Mode=OneWay}"/>
+            </TextBlock>
+        </Border>
+
+        <Border DockPanel.Dock="Top" Padding="12,0,12,4" Background="#1B1D23">
+            <TextBlock Foreground="#7C818D" TextWrapping="Wrap"
+                       Text="Left-click or drag on the canvas to toggle cells directly. Wireworld starts blank so you can draw circuits by hand."/>
+        </Border>
+
+        <Border Background="Black" Margin="12" BorderBrush="#33353F" BorderThickness="1">
+            <Image x:Name="SimulationImage"
+                   Source="{Binding Renderer.Bitmap}"
+                   Stretch="Fill"
+                   RenderOptions.BitmapScalingMode="NearestNeighbor"
+                   MouseDown="SimulationImage_MouseDown"
+                   MouseMove="SimulationImage_MouseMove"/>
+        </Border>
+    </DockPanel>
+</Window>
