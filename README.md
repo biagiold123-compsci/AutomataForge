@@ -1,8 +1,8 @@
 # Automata Forge
 
 An interactive cellular-automaton laboratory built as a WPF desktop application in C# / .NET 8.
-Run several classic automata — Conway's Game of Life, Wireworld, Brian's Brain, and the
-agent-based Langton's Ant — on a shared toroidal grid, painting cells live with the mouse,
+Run several classic automata Conway's Game of Life, Wireworld, Brian's Brain, and the
+agent-based Langton's Ant on a shared toroidal grid, painting cells live with the mouse,
 scrubbing simulation speed, undoing mistakes, and saving/loading simulations to disk.
 
 This is **not** a console/REPL program: everything happens through direct manipulation of a
@@ -15,16 +15,16 @@ one coherent, working application rather than as isolated snippets:
 
 | Technique | Where |
 |---|---|
-| Generics | `Grid<T>` — a single toroidal grid type backs every rule's state |
-| Strategy pattern | `ICellularAutomatonRule` — each automaton is a swappable strategy |
-| Reflection-based plugin discovery | `RuleRegistry.DiscoverRules()` scans the assembly for rule classes — no manual registration |
-| Memento pattern | `HistoryManager` — RLE-compressed undo/redo snapshots |
-| Custom binary serialization | `SimulationSerializer` — hand-rolled `.afrg` file format, bit-packed with `BitArray` + JSON metadata via `System.Text.Json` |
+| Generics | `Grid<T>` a single toroidal grid type backs every rule's state |
+| Strategy pattern | `ICellularAutomatonRule` each automaton is a swappable strategy |
+| Reflection-based plugin discovery | `RuleRegistry.DiscoverRules()` scans the assembly for rule classes no manual registration |
+| Memento pattern | `HistoryManager` RLE-compressed undo/redo snapshots |
+| Custom binary serialization | `SimulationSerializer` hand-rolled `.afrg` file format, bit-packed with `BitArray` + JSON metadata via `System.Text.Json` |
 | Data-parallelism | `Parallel.For` row-partitioning in each rule's `Advance` method |
-| LINQ | `PopulationStatistics` — live population counts and Shannon entropy |
+| LINQ | `PopulationStatistics` live population counts and Shannon entropy |
 | MVVM | `MainViewModel` / `RelayCommand` / `ViewModelBase`, zero code-behind logic beyond mouse→grid mapping |
 | High-performance rendering | `GridRenderer` writes raw BGRA32 bytes into a `WriteableBitmap` instead of one WPF element per cell |
-| Explicit entry point | `Program.cs` — `App.xaml` is intentionally demoted to a `Page` so the real `Main` is visible and readable, not hidden in generated code |
+| Explicit entry point | `Program.cs` `App.xaml` is intentionally demoted to a `Page` so the real `Main` is visible and readable, not hidden in generated code |
 
 ## Project layout
 
@@ -53,12 +53,12 @@ tests/
 
 ## Using the app
 
-- **Rule dropdown** — switch between automata; switching re-seeds the grid.
-- **Play / Pause, Step, Reset, Clear** — standard simulation transport controls.
-- **Speed slider** — 0.5 to 60 generations/second.
-- **Undo / Redo** — every manual cell edit and Clear is checkpointed.
-- **Save... / Load...** — writes/reads a compact `.afrg` binary file (metadata + bit-packed grid).
-- **Mouse on canvas** — click or drag to toggle cells. Wireworld starts on a blank grid
+- **Rule dropdown** switch between automata; switching re-seeds the grid.
+- **Play / Pause, Step, Reset, Clear** standard simulation transport controls.
+- **Speed slider** 0.5 to 60 generations/second.
+- **Undo / Redo** every manual cell edit and Clear is checkpointed.
+- **Save... / Load...** writes/reads a compact `.afrg` binary file (metadata + bit-packed grid).
+- **Mouse on canvas** click or drag to toggle cells. Wireworld starts on a blank grid
   specifically so you can hand-draw a circuit (conductor paths) before injecting an electron.
 
 ## Building and running
